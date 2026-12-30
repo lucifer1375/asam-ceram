@@ -1075,3 +1075,67 @@ html[dir="rtl"] .quote-drawer.open {
     height: 125px;
   }
 }
+
+/* === Mobile Overflow & RTL Header Fix === */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+main, section, header, footer, .container, .hero, .hero-card, .hero-grid {
+  max-width: 100%;
+}
+img, svg, video {
+  max-width: 100%;
+  height: auto;
+}
+@media (max-width: 768px) {
+  .container {
+    width: 100% !important;
+    padding-inline: 14px !important;
+  }
+  .site-header, .header-inner, .navbar {
+    width: 100% !important;
+    max-width: 100vw !important;
+    padding-inline: 12px !important;
+    gap: 8px !important;
+  }
+  .brand-subtitle, .brand small, .logo-subtitle {
+    display: none !important;
+  }
+  .hero, .hero-card {
+    padding: 20px 16px !important;
+    overflow: hidden !important;
+  }
+  .hero h1, .hero-title {
+    font-size: 1.5rem !important;
+    line-height: 1.45 !important;
+    word-break: break-word;
+  }
+  .hero-actions, .hero-cta {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    gap: 10px !important;
+  }
+  .hero-actions .btn, .hero-cta .btn {
+    width: 100% !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+  .badge, .hero-badge, .pill {
+    white-space: normal !important;
+    line-height: 1.5 !important;
+    text-align: center !important;
+    max-width: 100% !important;
+  }
+  .product-grid, .cards-grid, .grid-3, .grid-4 {
+    grid-template-columns: 1fr !important;
+  }
+  .quote-drawer {
+    width: min(92vw, 380px) !important;
+  }
+}
