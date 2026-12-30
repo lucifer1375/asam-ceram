@@ -1,12 +1,25 @@
 import type { Env } from "../_lib/env";
 import { loadSettings } from "../_lib/settings";
 import { getAdminSession, renderAdminShell } from "../_lib/admin-auth";
-import { escAttr, escHtml, htmlResponse, safeUrl, slugify, timingSafeEqual } from "../_lib/security";
+import { escAttr, escHtml, htmlResponse, randomHex, safeUrl, slugify, timingSafeEqual, uint8ToBase64 } from "../_lib/security";
+
+const ALLOWED_MIMES = new Set(["image/jpeg", "image/png", "image/webp"]);
+const MAX_BYTES = 700 * 1024; // 700 KB safe D1 row limit
+
+const redirect = (location: string) =>
+  new Response(null, { status: 302, headers: { Location: location } });
 
 export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   const session = await getAdminSession(request, env.DB);
-  if (!session) return new Response(null, { status: 302, headers: { Location: "/admin/login" } });
+  if (!session) return redirect("/admin/login");
   const s = await loadSettings(env.DB);
+  const url = new URL(request.url);
+  const alert = url.searchParams.get("ok")
+    ? '<div class="alert alert-ok">محصول با موفقیت ذخیره شد.</div>'
+    : url.searchParams.get("err")
+    ? `<div class="alert alert-err">${escHtml(url.searchParams.get("err"))}</div>`
+    : "";
+
   const [prods, brands, cats] = await Promise.all([
     env.DB.prepare("SELECT p.id, p.slug, p.code, p.title_fa, p.size_label, p.finish, p.is_featured, b.name_fa as brand_name FROM products p LEFT JOIN brands b ON b.id=p.brand_id ORDER BY p.id DESC LIMIT 60").all<any>(),
     env.DB.prepare("SELECT id, name_fa FROM brands ORDER BY sort_order ASC").all<any>(),
@@ -16,7 +29,8 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   const content = `
   <div class="card card-pad" style="margin-bottom:18px;">
     <h2 style="margin:0 0 12px;">افزودن محصول جدید</h2>
-    <form method="POST" action="/admin/products">
+    ${alert}
+    <form method="POST" action="/admin/products" enctype="multipart/form-data">
       <input type="hidden" name="csrf" value="${escAttr(session.csrfToken)}" />
       <input type="hidden" name="action" value="create" />
       <div class="form-grid">
@@ -28,7 +42,14 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
         <div class="field"><label>دسته‌بندی</label><select name="category_id">${(cats.results || []).map((c: any) => `<option value="${c.id}">${escHtml(c.name_fa)}</option>`).join("")}</select></div>
         <div class="field"><label>سطح</label><select name="finish"><option value="پولیش">پولیش</option><option value="مات">مات</option></select></div>
         <div class="field"><label>رنگ</label><input type="text" name="color_fa" /></div>
-        <div class="field full"><label>آدرس تصویر اصلی (/media/... یا /media/d1/...)</label><input type="text" name="main_image_url" value="/media/santorini-gold-lifestyle-01.jpg" /></div>
+        <div class="field full">
+          <label>آپلود مستقیم عکس محصول (JPG/PNG/WebP • حداکثر ۷۰۰ کیلوبایت — ذخیره خودکار در D1)</label>
+          <input type="file" name="image_file" accept="image/jpeg,image/png,image/webp" />
+        </div>
+        <div class="field full">
+          <label>یا آدرس تصویر (فقط اگر فایل بالا را انتخاب نکردید)</label>
+          <input type="text" name="main_image_url" value="/media/santorini-gold-lifestyle-01.jpg" />
+        </div>
         <div class="field full"><label>توضیحات</label><textarea name="description_fa" rows="2"></textarea></div>
       </div>
       <button type="submit" class="btn btn-primary btn-sm" style="margin-top:12px;">ذخیره محصول</button>
@@ -65,18 +86,40 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
 
 export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   const session = await getAdminSession(request, env.DB);
-  if (!session) return new Response(null, { status: 302, headers: { Location: "/admin/login" } });
+  if (!session) return redirect("/admin/login");
   const fd = await request.formData();
   if (!timingSafeEqual(String(fd.get("csrf") || ""), session.csrfToken)) return new Response("Bad CSRF", { status: 403 });
 
   const action = String(fd.get("action") || "");
   if (action === "delete") {
     await env.DB.prepare("DELETE FROM products WHERE id = ?1").bind(Number(fd.get("id") || 0)).run();
+    return redirect("/admin/products?ok=1");
   } else if (action === "create") {
     const titleFa = String(fd.get("title_fa") || "").trim();
     const rawSlug = String(fd.get("slug") || "").trim() || `${titleFa}-${Date.now()}`;
     const slug = slugify(rawSlug) || `p-${Date.now()}`;
-    const imgUrl = safeUrl(fd.get("main_image_url"), "/assets/logo.webp");
+    let imgUrl = safeUrl(fd.get("main_image_url"), "/assets/logo.webp");
+
+    const file = fd.get("image_file");
+    if (file && typeof file !== "string" && (file as File).size > 0) {
+      const f = file as File;
+      if (!ALLOWED_MIMES.has(f.type)) {
+        return redirect("/admin/products?err=" + encodeURIComponent("فرمت عکس مجاز نیست (فقط JPG/PNG/WebP)."));
+      }
+      if (f.size > MAX_BYTES) {
+        return redirect("/admin/products?err=" + encodeURIComponent("حجم عکس باید کمتر از ۷۰۰ کیلوبایت باشد."));
+      }
+      const id = randomHex(8);
+      const buf = new Uint8Array(await f.arrayBuffer());
+      const b64 = uint8ToBase64(buf);
+      await env.DB.prepare(
+        "INSERT INTO media_blobs (id, filename, mime_type, size_bytes, data_base64, alt_fa) VALUES (?1, ?2, ?3, ?4, ?5, ?6)"
+      )
+        .bind(id, f.name.slice(0, 120), f.type, f.size, b64, titleFa.slice(0, 160))
+        .run();
+      imgUrl = `/media/d1/${id}`;
+    }
+
     await env.DB.prepare(
       `INSERT INTO products (slug, code, title_fa, brand_id, category_id, size_label, finish, color_fa, main_image_url, short_desc_fa, description_fa, is_active)
        VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, 1)`
@@ -95,6 +138,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
         String(fd.get("description_fa") || "").trim()
       )
       .run();
+    return redirect("/admin/products?ok=1");
   }
-  return new Response(null, { status: 302, headers: { Location: "/admin/products" } });
+  return redirect("/admin/products");
 };
