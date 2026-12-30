@@ -278,3 +278,15 @@
       .catch(() => {});
   });
 })();
+;(function () {
+  try {
+    const p = location.pathname || "/";
+    if (p.startsWith("/admin") || p.startsWith("/api")) return;
+    fetch("/api/pv", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ path: p }),
+      keepalive: true,
+    }).catch(() => {});
+  } catch {}
+})();
