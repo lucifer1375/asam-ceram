@@ -1183,3 +1183,18 @@ img, svg, video {
     gap: 18px !important;
   }
 }
+/* === Clean Footer Brand Wrap === */
+.site-footer .brand-link {
+  white-space: normal !important;
+  flex-shrink: 1 !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+.site-footer .brand-link span {
+  white-space: normal !important;
+  line-height: 1.5 !important;
+  font-size: 0.95rem !important;
+}
+.site-footer .brand-logo {
+  flex-shrink: 0 !important;
+}
