@@ -1,4 +1,4 @@
-import { escAttr, escHtml, safeUrl } from "./security";
+﻿import { escAttr, escHtml, safeUrl } from "./security";
 import { formatJalali } from "./jalali";
 
 export interface LayoutOptions {
@@ -52,8 +52,6 @@ export function renderLayout(opts: LayoutOptions): string {
         <a href="/products" class="${nav === "products" ? "active" : ""}">محصولات</a>
         <a href="/brands" class="${nav === "brands" ? "active" : ""}">برندها و KIJA</a>
         <a href="/blog" class="${nav === "blog" ? "active" : ""}">راهنمای خرید</a>
-        <a href="/about" class="${nav === "about" ? "active" : ""}">درباره ما</a>
-        <a href="/contact" class="${nav === "contact" ? "active" : ""}">تماس و شعب</a>
         <a href="${escAttr(cvUrl)}" target="_blank" rel="noopener noreferrer">کارت ویزیت دیجیتال</a>
       </nav>
 
