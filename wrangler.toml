@@ -8,7 +8,7 @@ pages_build_output_dir = "public"
 [[d1_databases]]
 binding = "DB"
 database_name = "asam-ceram-db"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "2fd63dc2-c3f4-4f1d-b203-44143e77fe6c"
 
 [vars]
 SITE_URL = "https://asam-ceram.ir"
