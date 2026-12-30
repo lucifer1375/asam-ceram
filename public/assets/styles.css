@@ -1198,3 +1198,70 @@ img, svg, video {
 .site-footer .brand-logo {
   flex-shrink: 0 !important;
 }
+/* === Live Nav Dropdowns (Products & Brands) === */
+.nav-drop {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.nav-drop > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.nav-submenu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  inset-inline-start: 0;
+  min-width: 215px;
+  padding: 8px;
+  margin-top: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-lg);
+  flex-direction: column;
+  gap: 2px;
+  z-index: 60;
+}
+.nav-submenu::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  inset-inline: 0;
+  height: 12px;
+}
+.nav-drop:hover .nav-submenu,
+.nav-drop:focus-within .nav-submenu {
+  display: flex;
+}
+.nav-submenu a {
+  display: block;
+  padding: 8px 12px !important;
+  border-radius: 10px !important;
+  font-size: 0.84rem !important;
+  white-space: nowrap !important;
+  color: var(--text-muted) !important;
+}
+.nav-submenu a:hover {
+  background: var(--gold-soft) !important;
+  color: var(--text) !important;
+}
+@media (max-width: 1080px) {
+  .nav-drop {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+  .nav-submenu {
+    position: static;
+    display: flex;
+    box-shadow: none;
+    border: none;
+    border-inline-start: 2px solid var(--gold-soft);
+    background: transparent;
+    margin: 2px 12px 6px 0;
+    padding: 4px 10px;
+  }
+}

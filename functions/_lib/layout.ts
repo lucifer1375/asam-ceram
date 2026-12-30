@@ -1,4 +1,4 @@
-﻿import { escAttr, escHtml, safeUrl } from "./security";
+import { escAttr, escHtml, safeUrl } from "./security";
 import { formatJalali } from "./jalali";
 
 export interface LayoutOptions {
@@ -49,8 +49,27 @@ export function renderLayout(opts: LayoutOptions): string {
 
       <nav class="nav-links" aria-label="منوی اصلی">
         <a href="/" class="${nav === "home" ? "active" : ""}">صفحه اصلی</a>
-        <a href="/products" class="${nav === "products" ? "active" : ""}">محصولات</a>
-        <a href="/brands" class="${nav === "brands" ? "active" : ""}">برندها و KIJA</a>
+        <div class="nav-drop">
+          <a href="/products" class="${nav === "products" ? "active" : ""}">محصولات ▾</a>
+          <div class="nav-submenu" data-nav-cats>
+            <a href="/products">همه محصولات</a>
+            <a href="/products?category=porcelain">پرسلان تمام‌بدنه</a>
+            <a href="/products?category=marble-look">طرح سنگ مرمر</a>
+          </div>
+        </div>
+        <div class="nav-drop">
+          <a href="/brands" class="${nav === "brands" ? "active" : ""}">برندها و KIJA ▾</a>
+          <div class="nav-submenu" data-nav-brands>
+            <a href="/brands">همه برندها و کارخانه‌ها</a>
+            <a href="/brand/kija">چسب کاشی کیجا (KIJA)</a>
+            <a href="/brand/rivan-hafez">ریوان حافظ</a>
+            <a href="/brand/novin-ceram">نوین سرام</a>
+            <a href="/brand/darya-ceram">دریا سرام</a>
+            <a href="/brand/khatereh-kavir">خاطره کویر یزد</a>
+            <a href="/brand/sanaz">ساناز</a>
+            <a href="/brand/eram">ارم</a>
+          </div>
+        </div>
         <a href="/blog" class="${nav === "blog" ? "active" : ""}">راهنمای خرید</a>
         <a href="${escAttr(cvUrl)}" target="_blank" rel="noopener noreferrer">کارت ویزیت دیجیتال</a>
       </nav>

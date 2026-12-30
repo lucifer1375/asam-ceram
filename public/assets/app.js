@@ -253,3 +253,28 @@
 
   window.AsamUI = { toast };
 })();
+
+;(function () {
+  const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  document.addEventListener("DOMContentLoaded", () => {
+    const catsEl = document.querySelector("[data-nav-cats]");
+    const brandsEl = document.querySelector("[data-nav-brands]");
+    if (!catsEl && !brandsEl) return;
+    fetch("/api/nav")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (!d) return;
+        if (catsEl && Array.isArray(d.categories) && d.categories.length) {
+          catsEl.innerHTML =
+            '<a href="/products">همه محصولات</a>' +
+            d.categories.map((c) => `<a href="/products?category=${encodeURIComponent(c.slug)}">${esc(c.name_fa)}</a>`).join("");
+        }
+        if (brandsEl && Array.isArray(d.brands) && d.brands.length) {
+          brandsEl.innerHTML =
+            '<a href="/brands">همه برندها و کارخانه‌ها</a>' +
+            d.brands.map((b) => `<a href="/brand/${encodeURIComponent(b.slug)}">${b.is_exclusive ? "★ " : ""}${esc(b.name_fa)}</a>`).join("");
+        }
+      })
+      .catch(() => {});
+  });
+})();
