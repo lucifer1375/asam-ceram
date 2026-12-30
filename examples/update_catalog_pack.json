@@ -1,0 +1,16 @@
+{
+  "version": "1.0.1",
+  "note": "نمونه افزودن محصولات جدید از طریق /admin/updater بدون نیاز به ری‌دیپلوی",
+  "products": [
+    {
+      "slug": "kija-c2te-adhesive",
+      "code": "KIJA-C2TE",
+      "title_fa": "چسب پودری پرسلان کیجا (KIJA C2TE)",
+      "size_label": "کیسه ۲۰ کیلوگرمی",
+      "finish": "پودری پلیمری",
+      "color_fa": "خاکستری / سفید",
+      "main_image_url": "/media/mendoza-dark-gray-spec.jpg",
+      "description_fa": "چسب پودری تخصصی کیجا با چسبندگی بالا مناسب نصب پرسلان‌های ۱۲۰×۱۲۰ و ۶۰×۱۲۰ در فضاهای داخلی و مرطوب."
+    }
+  ]
+}

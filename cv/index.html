@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>کارت ویزیت دیجیتال | بازرگانی کاشی و سرامیک آسام سرام (دهقانی)</title>
+  <meta name="description" content="کارت ویزیت دیجیتال رسمی شرکت بازرگانی کاشی و سرامیک آسام سرام (دهقانی) — شعب یزد و قشم، نمایندگی انحصاری چسب کاشی کیجا (KIJA)." />
+  <link rel="icon" href="/assets/logo.webp" type="image/webp" />
+  <style>
+    :root {
+      --bg: #f6f5f1;
+      --card: #ffffff;
+      --soft: #efede6;
+      --text: #101010;
+      --muted: #5a564c;
+      --gold: #b58a3b;
+      --gold2: #d5b46c;
+      --border: rgba(16,16,16,0.1);
+      --ok: #1f7a4c;
+      --ok-bg: rgba(31,122,76,0.12);
+      --closed: #a63232;
+      --closed-bg: rgba(166,50,50,0.12);
+      --shadow: 0 20px 55px rgba(16,16,16,0.08);
+    }
+    [data-theme="dark"] {
+      --bg: #101010;
+      --card: #181715;
+      --soft: #22201c;
+      --text: #f6f5f1;
+      --muted: #b8b2a4;
+      --gold: #d5b46c;
+      --gold2: #e5cb8d;
+      --border: rgba(246,245,241,0.12);
+      --ok: #46c281;
+      --ok-bg: rgba(70,194,129,0.15);
+      --closed: #e26d6d;
+      --closed-bg: rgba(226,109,109,0.15);
+      --shadow: 0 24px 60px rgba(0,0,0,0.45);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Vazirmatn","IRANSansX","Dana","Tahoma",system-ui,sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(213,180,108,0.18), transparent 36%),
+        radial-gradient(circle at 88% 88%, rgba(181,138,59,0.14), transparent 38%),
+        var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      padding: 28px 14px 48px;
+      line-height: 1.7;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    .wrap { width: min(500px, 100%); }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 10px;
+    }
+    .site-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+      background: var(--card);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(16,16,16,0.06);
+      transition: 0.2s ease;
+    }
+    .site-pill:hover { border-color: var(--gold); transform: translateY(-1px); }
+    .theme-btn {
+      width: 40px; height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 1rem;
+      display: grid;
+      place-items: center;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 26px 22px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .logo {
+      width: 96px; height: 96px;
+      border-radius: 26px;
+      margin: 0 auto 14px;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      box-shadow: 0 12px 28px rgba(181,138,59,0.22);
+    }
+    h1 { margin: 0; font-size: 1.38rem; font-weight: 900; line-height: 1.4; }
+    .sub { margin: 6px 0 14px; font-size: 0.9rem; color: var(--muted); }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+    .status-pill.open { background: var(--ok-bg); color: var(--ok); }
+    .status-pill.closed { background: var(--closed-bg); color: var(--closed); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+    .btn:hover { border-color: var(--gold); transform: translateY(-1px); }
+    .btn-gold {
+      grid-column: span 2;
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      color: #101010;
+      border-color: transparent;
+      box-shadow: 0 10px 24px rgba(181,138,59,0.28);
+    }
+    .section {
+      text-align: right;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    .section h2 {
+      margin: 0 0 8px;
+      font-size: 0.92rem;
+      color: var(--gold);
+      font-weight: 800;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    .row:last-child { border-bottom: 0; padding-bottom: 0; }
+    .ltr { direction: ltr; unicode-bidi: embed; font-weight: 700; }
+    .copy-mini {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .copy-mini:hover { border-color: var(--gold); }
+    .branch-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: inherit;
+      text-decoration: none;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 8px;
+    }
+    .branch-link:last-child { border-bottom: 0; padding-bottom: 0; }
+    .branch-link strong { display: block; font-size: 0.9rem; }
+    .branch-link small { display: block; color: var(--muted); font-size: 0.78rem; }
+    .tag {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+      color: var(--gold);
+    }
+    .footer-note {
+      margin-top: 14px;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      background: #101010;
+      color: #f6f5f1;
+      border: 1px solid var(--gold);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topbar">
+      <a class="site-pill" href="https://asam-ceram.ir">← ورود به سایت و کاتالوگ محصولات</a>
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="تغییر تم">☾</button>
+    </div>
+
+    <section class="card">
+      <img class="logo" src="/assets/logo.webp" alt="لوگو بازرگانی کاشی و سرامیک آسام سرام" />
+      <h1>بازرگانی کاشی و سرامیک آسام سرام</h1>
+      <p class="sub">مدیریت: دهقانی • همکاری رسمی با ۲۰ کارخانه معتبر • نمایندگی انحصاری چسب کاشی کیجا (KIJA)</p>
+
+      <div id="liveStatus" class="status-pill closed">
+        <span class="dot"></span>
+        <span id="liveStatusText">در حال بررسی ساعت کاری تهران...</span>
+      </div>
+
+      <div class="actions">
+        <a class="btn btn-gold" href="/cv.vcf" download="asam-ceram-dehghani.vcf">ذخیره مخاطب (vCard)</a>
+        <a class="btn" href="https://instagram.com/dehghani.ceram" target="_blank" rel="noopener noreferrer">اینستاگرام dehghani.ceram</a>
+        <a class="btn" href="https://chat.whatsapp.com/asam-ceram-dehghani" target="_blank" rel="noopener noreferrer">گروه واتساپ</a>
+      </div>
+
+      <div class="section">
+        <h2>شماره‌های تماس و استعلام</h2>
+        <div class="row">
+          <a class="ltr" href="tel:09137795454">09137795454</a>
+          <button class="copy-mini" type="button" data-copy="09137795454">کپی شماره</button>
+        </div>
+        <div class="row">
+          <a class="ltr" href="tel:09138537405">09138537405</a>
+          <button class="copy-mini" type="button" data-copy="09138537405">کپی شماره</button>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>ساعات کاری (به وقت تهران)</h2>
+        <div class="row"><span>نوبت صبح</span><strong class="ltr">08:00 – 14:00</strong></div>
+        <div class="row"><span>نوبت عصر</span><strong class="ltr">16:30 – 22:30</strong></div>
+      </div>
+
+      <div class="section">
+        <h2>شعب و مسیریابی</h2>
+        <a class="branch-link" href="https://maps.app.goo.gl/GuFXJba5yJFpvX1t9" target="_blank" rel="noopener noreferrer">
+          <div>
+            <strong>بازرگانی کاشی و سرامیک آسام سرام</strong>
+            <small>شعبه یزد — مسیر یابی در گوگل مپ</small>
+          </div>
+          <span class="tag">مسیریابی</span>
+        </a>
+        <a class="branch-link" href="https://maps.google.com/?q=X767%2B7M7,+Qeshm,+Iran" target="_blank" rel="noopener noreferrer">
+          <div>
+            <strong>شعبه قشم — آسام سرام</strong>
+            <small class="ltr">X767+7M7, Qeshm, Iran</small>
+          </div>
+          <span class="tag">نقشه</span>
+        </a>
+      </div>
+
+      <div class="section">
+        <h2>سایت و کاتالوگ آنلاین</h2>
+        <a class="branch-link" href="https://asam-ceram.ir">
+          <div>
+            <strong>asam-ceram.ir</strong>
+            <small>مشاهده کلکسیون‌ها، مشخصات فنی و ثبت استعلام آنلاین</small>
+          </div>
+          <span class="tag">کاتالوگ</span>
+        </a>
+      </div>
+
+      <p class="footer-note">ارسال مستقیم به سراسر کشور • یزد و قشم</p>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    (function () {
+      const btn = document.getElementById("themeToggle");
+      function setTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        btn.textContent = t === "dark" ? "☀" : "☾";
+        try { localStorage.setItem("asam_theme", t); } catch (_) {}
+      }
+      let saved = "light";
+      try { saved = localStorage.getItem("asam_theme") || "light"; } catch (_) {}
+      setTheme(saved);
+      btn.addEventListener("click", () => {
+        setTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+      });
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        setTimeout(() => el.classList.remove("show"), 2200);
+      }
+      document.querySelectorAll("[data-copy]").forEach((b) => {
+        b.addEventListener("click", async () => {
+          const val = b.getAttribute("data-copy");
+          try { await navigator.clipboard.writeText(val); } catch (_) {}
+          showToast("کپی شد: " + val);
+        });
+      });
+
+      function updateTehranStatus() {
+        const pill = document.getElementById("liveStatus");
+        const txt = document.getElementById("liveStatusText");
+        try {
+          const parts = new Intl.DateTimeFormat("en-GB", {
+            timeZone: "Asia/Tehran",
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: false
+          }).formatToParts(new Date());
+          const h = parseInt(parts.find(p => p.type === "hour").value, 10);
+          const m = parseInt(parts.find(p => p.type === "minute").value, 10);
+          const mins = h * 60 + m;
+          const isOpen = (mins >= 8 * 60 && mins < 14 * 60) || (mins >= 16 * 60 + 30 && mins < 22 * 60 + 30);
+          pill.className = "status-pill " + (isOpen ? "open" : "closed");
+          const hh = String(h).padStart(2, "0");
+          const mm = String(m).padStart(2, "0");
+          txt.textContent = (isOpen ? "اکنون باز هستیم" : "اکنون خارج از ساعت کاری") + " • ساعت تهران " + hh + ":" + mm;
+        } catch (_) {
+          txt.textContent = "ساعت کاری: 08:00–14:00 و 16:30–22:30";
+        }
+      }
+      updateTehranStatus();
+      setInterval(updateTehranStatus, 30000);
+    })();
+  </script>
+</body>
+</html>

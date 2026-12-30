@@ -1,0 +1,21 @@
+{
+  "name": "asam-ceram-cloudflare",
+  "version": "1.0.0",
+  "private": true,
+  "description": "شرکت بازرگانی کاشی و سرامیک آسام سرام (دهقانی) — Cloudflare Pages + D1 (Zero R2)",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "wrangler pages dev public --d1=DB",
+    "typecheck": "tsc --noEmit",
+    "db:migrate:local": "wrangler d1 execute DB --local --file=./migrations/0001_init.sql",
+    "db:seed:local": "wrangler d1 execute DB --local --file=./seed.sql",
+    "db:migrate:remote": "wrangler d1 execute DB --remote --file=./migrations/0001_init.sql",
+    "db:seed:remote": "wrangler d1 execute DB --remote --file=./seed.sql",
+    "deploy": "wrangler pages deploy public"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250109.0",
+    "typescript": "^5.7.2",
+    "wrangler": "^3.103.0"
+  }
+}

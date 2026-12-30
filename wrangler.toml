@@ -1,0 +1,19 @@
+name = "asam-ceram"
+compatibility_date = "2025-01-15"
+pages_build_output_dir = "public"
+
+# D1 Database Binding ONLY — Zero R2 Storage used anywhere in this project!
+# Replace database_id with your real Cloudflare D1 database ID after creating it:
+#   npx wrangler d1 create asam-ceram-db
+[[d1_databases]]
+binding = "DB"
+database_name = "asam-ceram-db"
+database_id = "00000000-0000-0000-0000-000000000000"
+
+[vars]
+SITE_URL = "https://asam-ceram.ir"
+CV_URL = "https://cv.asam-ceram.ir"
+APP_VERSION = "1.0.0"
+
+# Set ADMIN_SETUP_KEY as an encrypted Secret in Cloudflare Pages Dashboard:
+#   Settings -> Environment variables -> Add secret -> ADMIN_SETUP_KEY
