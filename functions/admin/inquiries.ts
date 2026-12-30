@@ -6,7 +6,7 @@ import { formatJalali } from "../_lib/jalali";
 
 export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   const session = await getAdminSession(request, env.DB);
-  if (!session) return Response.redirect("/admin/login", 302);
+  if (!session) return new Response(null, { status: 302, headers: { Location: "/admin/login" } });
   const s = await loadSettings(env.DB);
   const rows = (await env.DB.prepare("SELECT * FROM inquiries ORDER BY id DESC LIMIT 100").all<any>()).results || [];
 
@@ -43,10 +43,10 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
 
 export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   const session = await getAdminSession(request, env.DB);
-  if (!session) return Response.redirect("/admin/login", 302);
+  if (!session) return new Response(null, { status: 302, headers: { Location: "/admin/login" } });
   const fd = await request.formData();
   if (!timingSafeEqual(String(fd.get("csrf") || ""), session.csrfToken)) return new Response("Bad CSRF", { status: 403 });
   const status = ["new", "contacted", "done"].includes(String(fd.get("status"))) ? String(fd.get("status")) : "new";
   await env.DB.prepare("UPDATE inquiries SET status = ?1 WHERE id = ?2").bind(status, Number(fd.get("id") || 0)).run();
-  return Response.redirect("/admin/inquiries", 302);
+  return new Response(null, { status: 302, headers: { Location: "/admin/inquiries" } });
 };

@@ -5,7 +5,7 @@ import { escHtml, htmlResponse } from "../_lib/security";
 
 export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   const session = await getAdminSession(request, env.DB);
-  if (!session) return Response.redirect("/admin/login", 302);
+  if (!session) return new Response(null, { status: 302, headers: { Location: "/admin/login" } });
   const s = await loadSettings(env.DB);
 
   const [p, b, bl, inq, lk, mb, sn] = await Promise.all([

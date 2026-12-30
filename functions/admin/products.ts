@@ -5,7 +5,7 @@ import { escAttr, escHtml, htmlResponse, safeUrl, slugify, timingSafeEqual } fro
 
 export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   const session = await getAdminSession(request, env.DB);
-  if (!session) return Response.redirect("/admin/login", 302);
+  if (!session) return new Response(null, { status: 302, headers: { Location: "/admin/login" } });
   const s = await loadSettings(env.DB);
   const [prods, brands, cats] = await Promise.all([
     env.DB.prepare("SELECT p.id, p.slug, p.code, p.title_fa, p.size_label, p.finish, p.is_featured, b.name_fa as brand_name FROM products p LEFT JOIN brands b ON b.id=p.brand_id ORDER BY p.id DESC LIMIT 60").all<any>(),
@@ -65,7 +65,7 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
 
 export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   const session = await getAdminSession(request, env.DB);
-  if (!session) return Response.redirect("/admin/login", 302);
+  if (!session) return new Response(null, { status: 302, headers: { Location: "/admin/login" } });
   const fd = await request.formData();
   if (!timingSafeEqual(String(fd.get("csrf") || ""), session.csrfToken)) return new Response("Bad CSRF", { status: 403 });
 
@@ -96,5 +96,5 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
       )
       .run();
   }
-  return Response.redirect("/admin/products", 302);
+  return new Response(null, { status: 302, headers: { Location: "/admin/products" } });
 };

@@ -5,7 +5,7 @@ import { escAttr, escHtml, htmlResponse, safeUrl, sanitizeRichHtml, slugify, tim
 
 export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   const session = await getAdminSession(request, env.DB);
-  if (!session) return Response.redirect("/admin/login", 302);
+  if (!session) return new Response(null, { status: 302, headers: { Location: "/admin/login" } });
   const s = await loadSettings(env.DB);
   const rows = (await env.DB.prepare("SELECT id, slug, title_fa, published_at FROM blog_posts ORDER BY published_at DESC").all<any>()).results || [];
 
@@ -38,7 +38,7 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
 
 export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   const session = await getAdminSession(request, env.DB);
-  if (!session) return Response.redirect("/admin/login", 302);
+  if (!session) return new Response(null, { status: 302, headers: { Location: "/admin/login" } });
   const fd = await request.formData();
   if (!timingSafeEqual(String(fd.get("csrf") || ""), session.csrfToken)) return new Response("Bad CSRF", { status: 403 });
   if (fd.get("action") === "delete") {
@@ -52,5 +52,5 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
       .bind(slug, title, String(fd.get("excerpt_fa") || ""), sanitizeRichHtml(String(fd.get("content_html") || "")), safeUrl(fd.get("cover_image_url"), ""))
       .run();
   }
-  return Response.redirect("/admin/blog", 302);
+  return new Response(null, { status: 302, headers: { Location: "/admin/blog" } });
 };

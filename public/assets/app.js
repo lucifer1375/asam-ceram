@@ -101,10 +101,10 @@
         const cov = Math.max(0.1, parseFloat(boxEl?.value || "1.44") || 1.44);
         const total = area * (1 + waste / 100);
         const boxes = area > 0 ? Math.ceil(total / cov) : 0;
-        const glueBags = area > 0 ? Math.ceil(total / 4) : 0; // ~5kg/sqm for 20kg KIJA bag
+        const glueKg = area > 0 ? Math.ceil(total * 7) : 0; const glueBags = glueKg > 0 ? Math.ceil(glueKg / 20) : 0; // 7kg/sqm for 20kg KIJA bag
         if (outTotal) outTotal.textContent = total.toFixed(1) + " م²";
         if (outBoxes) outBoxes.textContent = boxes + " کارتن";
-        if (outGlue) outGlue.textContent = glueBags + " کیسه ۲۰ک";
+        if (outGlue) outGlue.textContent = glueBags + " کیسه (" + glueKg + " کیلو)";
       };
       form.addEventListener("input", calc);
       form.addEventListener("change", calc);

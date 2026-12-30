@@ -48,7 +48,7 @@ async function createSnapshot(db: D1Database, versionTag: string, note: string) 
 
 export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   const session = await getAdminSession(request, env.DB);
-  if (!session) return Response.redirect("/admin/login", 302);
+  if (!session) return new Response(null, { status: 302, headers: { Location: "/admin/login" } });
   const s = await loadSettings(env.DB);
   const snaps = (await env.DB.prepare("SELECT id, version_tag, note, created_at FROM update_snapshots ORDER BY created_at DESC LIMIT 20").all<any>()).results || [];
 
@@ -105,7 +105,7 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
 
 export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   const session = await getAdminSession(request, env.DB);
-  if (!session) return Response.redirect("/admin/login", 302);
+  if (!session) return new Response(null, { status: 302, headers: { Location: "/admin/login" } });
   const s = await loadSettings(env.DB);
   const fd = await request.formData();
   if (!timingSafeEqual(String(fd.get("csrf") || ""), session.csrfToken)) return new Response("Bad CSRF", { status: 403 });

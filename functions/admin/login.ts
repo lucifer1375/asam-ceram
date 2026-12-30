@@ -14,7 +14,7 @@ import {
 export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   const s = await loadSettings(env.DB);
   const count = await getAdminUserCount(env.DB);
-  if (count === 0) return Response.redirect("/admin/setup", 302);
+  if (count === 0) return new Response(null, { status: 302, headers: { Location: "/admin/setup" } });
   const url = new URL(request.url);
   const notice = url.searchParams.get("setup") === "ok"
     ? '<div class="alert alert-ok">حساب مدیر ساخته شد. اکنون وارد شوید.</div>'
@@ -48,9 +48,9 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     .bind(username)
     .first<{ id: number; username: string; password_hash: string; password_salt: string }>();
 
-  if (!user) return Response.redirect("/admin/login?err=1", 302);
+  if (!user) return new Response(null, { status: 302, headers: { Location: "/admin/login?err=1" } });
   const { hash } = await hashPasswordPBKDF2(password, user.password_salt);
-  if (!timingSafeEqual(hash, user.password_hash)) return Response.redirect("/admin/login?err=1", 302);
+  if (!timingSafeEqual(hash, user.password_hash)) return new Response(null, { status: 302, headers: { Location: "/admin/login?err=1" } });
 
   const rawToken = randomHex(32);
   const tokenHash = await sha256Hex(rawToken);

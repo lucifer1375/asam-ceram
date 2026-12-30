@@ -25,7 +25,7 @@ const EDITABLE_KEYS: Array<[string, string]> = [
 
 export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   const session = await getAdminSession(request, env.DB);
-  if (!session) return Response.redirect("/admin/login", 302);
+  if (!session) return new Response(null, { status: 302, headers: { Location: "/admin/login" } });
   const s = await loadSettings(env.DB);
   const ok = new URL(request.url).searchParams.get("ok") === "1" ? '<div class="alert alert-ok">تنظیمات با موفقیت ذخیره شد.</div>' : "";
 
@@ -48,7 +48,7 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
 
 export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   const session = await getAdminSession(request, env.DB);
-  if (!session) return Response.redirect("/admin/login", 302);
+  if (!session) return new Response(null, { status: 302, headers: { Location: "/admin/login" } });
   const fd = await request.formData();
   if (!timingSafeEqual(String(fd.get("csrf") || ""), session.csrfToken)) return new Response("Bad CSRF", { status: 403 });
   for (const [k] of EDITABLE_KEYS) {
@@ -60,5 +60,5 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
         .run();
     }
   }
-  return Response.redirect("/admin/settings?ok=1", 302);
+  return new Response(null, { status: 302, headers: { Location: "/admin/settings?ok=1" } });
 };

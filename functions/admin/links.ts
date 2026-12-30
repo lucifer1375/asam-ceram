@@ -5,7 +5,7 @@ import { escAttr, escHtml, htmlResponse, safeUrl, timingSafeEqual } from "../_li
 
 export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   const session = await getAdminSession(request, env.DB);
-  if (!session) return Response.redirect("/admin/login", 302);
+  if (!session) return new Response(null, { status: 302, headers: { Location: "/admin/login" } });
   const s = await loadSettings(env.DB);
   const rows = (await env.DB.prepare("SELECT * FROM internal_links ORDER BY priority DESC, id DESC").all<any>()).results || [];
 
@@ -37,7 +37,7 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
 
 export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   const session = await getAdminSession(request, env.DB);
-  if (!session) return Response.redirect("/admin/login", 302);
+  if (!session) return new Response(null, { status: 302, headers: { Location: "/admin/login" } });
   const fd = await request.formData();
   if (!timingSafeEqual(String(fd.get("csrf") || ""), session.csrfToken)) return new Response("Bad CSRF", { status: 403 });
   if (fd.get("action") === "delete") {
@@ -53,5 +53,5 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
         .run();
     }
   }
-  return Response.redirect("/admin/links", 302);
+  return new Response(null, { status: 302, headers: { Location: "/admin/links" } });
 };

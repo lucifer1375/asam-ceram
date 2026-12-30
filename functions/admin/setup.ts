@@ -8,7 +8,7 @@ export const onRequestGet: PagesFunction<Env> = async ({ env }) => {
   const s = await loadSettings(env.DB);
   const count = await getAdminUserCount(env.DB);
   if (count > 0) {
-    return Response.redirect("/admin/login", 302);
+    return new Response(null, { status: 302, headers: { Location: "/admin/login" } });
   }
   const body = `
   <section class="container" style="padding:48px 0;max-width:480px;">
@@ -30,7 +30,7 @@ export const onRequestGet: PagesFunction<Env> = async ({ env }) => {
 export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   const s = await loadSettings(env.DB);
   const count = await getAdminUserCount(env.DB);
-  if (count > 0) return Response.redirect("/admin/login", 302);
+  if (count > 0) return new Response(null, { status: 302, headers: { Location: "/admin/login" } });
 
   const fd = await request.formData();
   const setupKey = String(fd.get("setup_key") || "");
@@ -54,5 +54,5 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     .bind(username, hash, salt)
     .run();
 
-  return Response.redirect("/admin/login?setup=ok", 302);
+  return new Response(null, { status: 302, headers: { Location: "/admin/login?setup=ok" } });
 };

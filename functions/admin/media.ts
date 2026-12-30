@@ -8,7 +8,7 @@ const MAX_BYTES = 700 * 1024; // 700 KB safe D1 row limit (no R2 needed!)
 
 export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   const session = await getAdminSession(request, env.DB);
-  if (!session) return Response.redirect("/admin/login", 302);
+  if (!session) return new Response(null, { status: 302, headers: { Location: "/admin/login" } });
   const s = await loadSettings(env.DB);
   const url = new URL(request.url);
   const msg = url.searchParams.get("ok")
@@ -54,13 +54,13 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
 
 export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   const session = await getAdminSession(request, env.DB);
-  if (!session) return Response.redirect("/admin/login", 302);
+  if (!session) return new Response(null, { status: 302, headers: { Location: "/admin/login" } });
   const fd = await request.formData();
   if (!timingSafeEqual(String(fd.get("csrf") || ""), session.csrfToken)) return new Response("Bad CSRF", { status: 403 });
 
   if (fd.get("action") === "delete") {
     await env.DB.prepare("DELETE FROM media_blobs WHERE id = ?1").bind(String(fd.get("id") || "")).run();
-    return Response.redirect("/admin/media", 302);
+    return new Response(null, { status: 302, headers: { Location: "/admin/media" } });
   }
 
   const file = fd.get("file");
@@ -84,5 +84,5 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     .bind(id, f.name.slice(0, 120), f.type, f.size, b64, String(fd.get("alt_fa") || "").slice(0, 160))
     .run();
 
-  return Response.redirect("/admin/media?ok=1", 302);
+  return new Response(null, { status: 302, headers: { Location: "/admin/media?ok=1" } });
 };
